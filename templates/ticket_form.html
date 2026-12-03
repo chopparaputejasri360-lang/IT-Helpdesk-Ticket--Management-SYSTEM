@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<div class="eyebrow">SUPPORT REQUEST</div><h1>Create a ticket</h1><p class="text-muted">Describe the issue clearly for the support team.</p>
+<div class="panel form-panel"><form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<label class="form-label">Subject</label><input class="form-control mb-3" name="title" maxlength="160" required placeholder="Unable to connect to office Wi-Fi">
+<label class="form-label">Description</label><textarea class="form-control mb-3" name="description" rows="5" required placeholder="Describe the issue and any error messages..."></textarea>
+<div class="row"><div class="col-md-6"><label class="form-label">Category</label><select class="form-select mb-3" name="category">{% for c in categories %}<option>{{c}}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label">Priority</label><select class="form-select mb-3" name="priority">{% for p in PRIORITIES %}<option {{'selected' if p=='Medium'}}>{{p}}</option>{% endfor %}</select></div></div>
+<button class="btn btn-primary">Submit ticket</button> <a class="btn btn-light" href="{{url_for('dashboard')}}">Cancel</a></form></div>{% endblock %}
